@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata Profesional - Muhammad Arief Fatkhurrohman</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #131c2e;
+            --bg-card-hover: #1b273f;
+            --primary: #6366f1;
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Utilities */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0 60px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .section-title span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            font-size: 16px;
+        }
+
+        /* Header / Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        nav ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .btn-connect {
+            display: inline-block;
+            background: var(--primary-gradient);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-connect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            min-height: 100vh;
+            padding-top: 120px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h4 {
+            color: var(--accent);
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 30px;
+            max-width: 540px;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .img-box {
+            position: relative;
+            width: 320px;
+            height: 380px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            z-index: 2;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            width: 340px;
+            height: 400px;
+            background: var(--primary-gradient);
+            border-radius: 24px;
+            top: 15px;
+            right: calc(50% - 170px);
+            opacity: 0.15;
+            filter: blur(10px);
+            z-index: 1;
+        }
+
+        /* Personal Info Cards */
+        .personal-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 35px;
+        }
+
+        .info-item {
+            background: var(--bg-card);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .info-item small {
+            display: block;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .info-item p {
+            margin: 0;
+            color: var(--text-main);
+            font-size: 14px;
+        }
+
+        /* Education & Experience Timeline Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: var(--bg-card-hover);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .card h4 a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        /* Experience Section Custom Styling */
+        .experience-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .exp-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .exp-card .date {
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .exp-card h3 {
+            margin: 8px 0 4px 0;
+            font-size: 22px;
+        }
+
+        .exp-card .sub-title {
+            display: block;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .exp-card ul {
+            padding-left: 18px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .exp-card ul li {
+            margin-bottom: 8px;
+        }
+
+        /* Journey Grid (Portfolio Memories) */
+        .journey-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .journey-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-img {
+            height: 200px;
+            width: 100%;
+            overflow: hidden;
+            background: #1e293b;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .journey-card:hover .card-img img {
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+
+        .card-category {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .view-btn {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .view-btn:hover {
+            color: var(--text-main);
+        }
+
+        /* Bento Skills & Hobbies Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .bento-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 35px;
+            border-radius: 20px;
+        }
+
+        .bento-box h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+            padding-left: 12px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        .hobby-list {
+            list-style: none;
+        }
+
+        .hobby-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .hobby-list li span {
+            font-size: 20px;
+        }
+
+        /* Modal pure CSS setup */
+        .modal-toggle {
+            display: none;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 24px;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: white;
+        }
+
+        .modal-title {
+            margin-bottom: 16px;
+            font-size: 24px;
+        }
+
+        .modal-text {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Functional Pure CSS Modals */
+        #modal-1:checked ~ .modal-overlay-1,
+        #modal-2:checked ~ .modal-overlay-2,
+        #modal-3:checked ~ .modal-overlay-3,
+        #modal-4:checked ~ .modal-overlay-4,
+        #modal-5:checked ~ .modal-overlay-5,
+        #modal-6:checked ~ .modal-overlay-6,
+        #modal-7:checked ~ .modal-overlay-7 {
+            display: flex;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 40px;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 14px;
+            }
+            .hero-content p {
+                margin: 0 auto 30px auto;
+            }
+            .personal-info {
+                max-width: 540px;
+                margin: 35px auto 0 auto;
+            }
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                display: none; /* Can be expanded to hamburger menu */
+            }
+        }
+
+        @media (max-width: 576px) {
+            .personal-info {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">Arief.</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#journey">Journey</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                </ul>
+            </nav>
+            <a href="mailto:arieffatkhurrohman17@gmail.com" class="btn-connect">BIODATA</a>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h4>Hello, I am</h4>
+                <h1>Muhammad Arief Fatkhurrohman</h1>
+                <p>Saat ini saya merupakan mahasiswa <strong>semester 2 Program Studi Manajemen, Universitas Gunadarma</strong>, dengan fokus pengembangan diri pada digital business, strategic marketing, dan sistem manajemen berbasis web.</p>
+                
+                <a href="mailto:arieffatkhurrohman17@gmail.com" class="btn-connect" style="padding: 14px 36px; font-size: 15px;">Contact Me</a>
+
+                <div class="personal-info">
+                    <div class="info-item">
+                        <small>Tempat, Tanggal Lahir</small>
+                        <p>Tangerang, 19 Juli 2007</p>
+                    </div>
+                    <div class="info-item">
+                        <small>WhatsApp</small>
+                        <p>0895-0866-9301</p>
+                    </div>
+                    <div class="info-item">
+                        <small>Email</small>
+                        <p>arieffatkhurrohman17@gmail.com</p>
+                    </div>
+                    <div class="info-item">
+                        <small>LinkedIn</small>
+                        <p>linkedin.com/in/Arief-Fatkhurrohman</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="img-box">
+                    <img src="Profil.jpeg" alt="Muhammad Arief Fatkhurrohman" onerror="this.src='https://via.placeholder.com/320x380?text=Muhammad+Arief'">
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <h2 class="section-title">Education <span>History</span></h2>
+            <p class="section-subtitle">Riwayat pendidikan lengkap dari Sekolah Dasar hingga Perguruan Tinggi.</p>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <span class="tag">2025 - Sekarang</span>
+                    <h3>Manajemen</h3>
+                    <h4><a href="https://www.gunadarma.ac.id/" target="_blank">Universitas Gunadarma</a></h4>
+                    <p>Mempelajari manajemen operasional, keuangan, dan strategi organisasi bisnis, meningkatkan soft & hard skills, laporan keuangan, serta analisis fundamental saham.</p>
+                </div>
+                <div class="card">
+                    <span class="tag">2022 - 2025</span>
+                    <h3>Riwayat SMA</h3>
+                    <h4><a href="https://SMAN-23 Kab.Tang.sch.id/" target="_blank">SMAN 23 Kab. Tangerang</a></h4>
+                    <p>Mengembangkan rasa tanggung jawab, kepercayaan diri, kemampuan komunikasi, serta mempersiapkan diri untuk dunia perkuliahan.</p>
+                </div>
+                <div class="card">
+                    <span class="tag">2019 - 2022</span>
+                    <h3>Riwayat SMP</h3>
+                    <h4><a href="https://linktr.ee/SMPN3_CURUG" target="_blank">SMPN 2 Pagedangan</a></h4>
+                    <p>Mulai belajar mandiri, beradaptasi dengan lingkungan baru, serta meningkatkan kemampuan akademik dan kerja sama tim.</p>
+                </div>
+                <div class="card">
+                    <span class="tag">2013 - 2019</span>
+                    <h3>Riwayat SD</h3>
+                    <h4><a href="https://www.flokq.com/poi/sekolah/banten/tangerang/sdn-curug-kulon-1" target="_blank">SDI Permata Hati</a></h4>
+                    <p>Membangun fondasi pendidikan dasar, kedisiplinan, serta sosialisasi awal bersama teman sebaya dan guru.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey Section -->
+        <section id="journey">
+            <h2 class="section-title">Perjalanan <span>Hidup</span></h2>
+            <p class="section-subtitle">Kumpulan memori dan milestones berkesan yang membentuk kepribadian saya.</p>
+            
+            <div class="journey-grid">
+                <!-- Card 1 -->
+                <div class="journey-card">
+                    <div class="card-img"><img src="Hari Raya.jpeg" alt="Hari raya idul fitri" onerror="this.src='https://via.placeholder.com/300x200?text=Idul+Fitri'"></div>
+                    <div class="card-body">
+                        <div>
+                            <div class="card-category">Keluarga</div>
+                            <h3 class="card-title">1. Hari Raya Idul Fitri</h3>
+                            <p class="card-text">Momen hangat kumpul lengkap bersama seluruh anggota keluarga besar pada lebaran tahun ini.</p>
+                        </div>
+                        <label for="modal-1" class="view-btn">View Details</label>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="journey-card">
+                    <div class="card-img"><img src="Bromo.png" alt="Tour Bromo" onerror="this.src='https://via.placeholder.com/400x250?text=Tour+Bromo'"></div>
+                    <div class="card-body">
+                        <div>
+                            <div class="card-category">Petualangan</div>
+                            <h3 class="card-title">2. Tour SMA ke Bromo</h3>
+                            <p class="card-text">Perjalanan eksplorasi ke Gunung Bromo bersama teman-teman sekolah yang penuh keseruan.</p>
+                        </div>
+                        <label for="modal-2" class="view-btn">View Details</label>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="journey-card">
+                    <div class="card-img"><img src="Bukber SMA.png" alt="Bukber SMA" onerror="this.src='https://via.placeholder.com/400x250?text=Bukber+SMA'"></div>
+                    <div class="card-body">
+                        <div>
+                            <div class="card-category">Sosial</div>
+                            <h3 class="card-title">3. Bukber Teman SMA</h3>
+                            <p class="card-text">Momen berharga merajut kembali tali silaturahmi di tengah kesibukan masing-masing.</p>
+                        </div>
+                        <label for="modal-3" class="view-btn">View Details</label>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="journey-card">
+                    <div class="card-img"><img src="Cafe malang.png" alt="Cafe Malang" onerror="this.src='https://via.placeholder.com/400x250?text=Cafe+Malang'"></div>
+                    <div class="card-body">
+                        <div>
+                            <div class="card-category">Persahabatan</div>
+                            <h3 class="card-title">4. Nongkrong di Cafe Malang</h3>
+                            <p class="card-text">Obrolan santai sore hari mengenai impian dan masa depan pasca kelulusan sekolah.</p>
+                        </div>
+                        <label for="modal-4" class="view-btn">View Details</label>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="journey-card">
+                    <div class="card-img"><img src="Graduation.jpeg" alt="Graduation" onerror="this.src='https://via.placeholder.com/400x250?text=Graduation'"></div>
+                    <div class="card-body">
+                        <div>
+                            <div class="card-category">Kelulusan</div>
+                            <h3 class="card-title">5. Foto Studio After Graduation</h3>
+                            <p class="card-text">Perayaan simbolis atas berakhirnya masa putih abu-abu dan siap melangkah ke masa perkuliahan.</p>
+                        </div>
+                        <label for="modal-5" class="view-btn">View Details</label>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="journey-card">
+                    <div class="card-img"><img src="PKKMB.jpeg" alt="PKKMB" onerror="this.src='https://via.placeholder.com/400x250?text=Masa+PKKMB'"></div>
+                    <div class="card-body">
+                        <div>
+                            <div class="card-category">Akademik</div>
+                            <h3 class="card-title">6. Masa PKKMB Kampus</h3>
+                            <p class="card-text">Langkah orientasi resmi menjadi mahasiswa baru untuk mengenal lingkungan perguruan tinggi.</p>
+                        </div>
+                        <label for="modal-6" class="view-btn">View Details</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <h2 class="section-title">Pengalaman Career & <span>Akademik</span></h2>
+            <p class="section-subtitle">Rekam jejak kontribusi dalam organisasi sekolah dan pencapaian perkuliahan.</p>
+            
+            <div class="experience-container">
+                <div class="exp-card">
+                    <span class="date">2025 - Sekarang</span>
+                    <h3>MAHASISWA AKTIF</h3>
+                    <span class="sub-title">Fakultas Ekonomi, Universitas Gunadarma</span>
+                    <ul>
+                        <li>Mendalami manajemen keuangan, alokasi investasi, dan penyusunan analisis laporan keuangan strategis.</li>
+                        <li>Mempelajari taktik mengelola dan memanfaatkan peluang pendanaan internal maupun eksternal.</li>
+                        <li>Mengoptimalkan pengelolaan dana korporasi secara efisien, efektif, dan berbasis data.</li>
+                        <li>Aktif berjejaring dalam kepanitiaan seminar, studi kelompok, serta pengembangan bisnis digital.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-card">
+                    <span class="date">2024 - 2025</span>
+                    <h3>ORGANISASI OSIS</h3>
+                    <span class="sub-title">Departemen Keamanan dan Ketertiban - SMA</span>
+                    <ul>
+                        <li>Berhasil berkolaborasi dalam tim berskala sekolah serta menegakkan komunikasi regulasi yang persuasif.</li>
+                        <li>Melatih integritas, kedisiplinan operasional, dan tanggung jawab tinggi terhadap ketertiban internal.</li>
+                        <li>Mendapatkan pengalaman praktis dalam aspek *problem solving*, kepemimpinan, dan mitigasi konflik.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & Hobbies Section (Bento Box Design) -->
+        <section id="skills">
+            <div class="bento-grid">
+                <div class="bento-box">
+                    <h3>Keahlian Utama</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Microsoft Word & Excel</span>
+                        <span class="skill-tag">Analisis Laporan Keuangan</span>
+                        <span class="skill-tag">Desain Grafis (UI/UX)</span>
+                        <span class="skill-tag">Public Speaking</span>
+                        <span class="skill-tag">Digital Business Strategy</span>
+                    </div>
+                </div>
+
+                <div class="bento-box">
+                    <h3>Hobi & Minat</h3>
+                    <ul class="hobby-list">
+                        <li><span>📸</span> Edukasi Bisnis, Investasi & Menabung</li>
+                        <li><span>📈</span> Membaca Buku, Menulis & Data Entry Excel</li>
+                        <li><span>🏸</span> GYM, Running, dan Tennis</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            &copy; 2026 Muhammad Arief Fatkhurrohman. Dibuat dengan Passion & Struktur Kode Profesional.
+        </footer>
+    </div>
+
+    <!-- PURE CSS MODALS TRIGGERS -->
+    <input type="checkbox" id="modal-1" class="modal-toggle">
+    <div class="modal-overlay modal-overlay-1">
+        <div class="modal-content">
+            <label for="modal-1" class="close-btn">&times;</label>
+            <h2 class="modal-title">Detail: Hari Raya Idul Fitri</h2>
+            <p class="modal-text">Momen Lebaran ini menjadi waktu yang sangat hangat. Setelah satu bulan penuh berpuasa, kami dapat berkumpul lengkap bersama keluarga besar di ruang tamu. Suasana saling memaafkan dan canda tawa memberikan dorongan moral serta ketenangan emosional yang berkesan di tengah kesibukan harian masing-masing.</p>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-2" class="modal-toggle">
+    <div class="modal-overlay modal-overlay-2">
+        <div class="modal-content">
+            <label for="modal-2" class="close-btn">&times;</label>
+            <h2 class="modal-title">Detail: Tour SMA ke Bromo</h2>
+            <p class="modal-text">Perjalanan ke Bromo ini mengajarkan arti kebersamaan dan manajemen perjalanan kelompok. Menembus cuaca dingin bersama rekan kelas demi menyaksikan matahari terbit menjadi kenangan kepemimpinan lapangan dan adaptasi lingkungan yang luar biasa berharga.</p>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-3" class="modal-toggle">
+    <div class="modal-overlay modal-overlay-3">
+        <div class="modal-content">
+            <label for="modal-3" class="close-btn">&times;</label>
+            <h2 class="modal-title">Detail: Buka Puasa Bersama Teman SMA</h2>
+            <p class="modal-text">Vibes yang seru sekaligus penuh cerita masa lalu. Berkumpul kembali dengan rekan sekolah setelah fokus di jalur perkuliahan masing-masing membuktikan bahwa relasi pertemanan profesional dan personal tetap terjaga secara solid.</p>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-4" class="modal-toggle">
+    <div class="modal-overlay modal-overlay-4">
+        <div class="modal-content">
+            <label for="modal-4" class="close-btn">&times;</label>
+            <h2 class="modal-title">Detail: Nongkrong Sore di Cafe Malang</h2>
+            <p class="modal-text">Pertemuan santai di Malang yang diisi dengan diskusi mendalam perihal impian karir, masa depan, serta perencanaan strategi perkuliahan. Dari obrolan ringan ini lahir berbagai sudut pandang baru yang visioner.</p>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-5" class="modal-toggle">
+    <div class="modal-overlay modal-overlay-5">
+        <div class="modal-content">
+            <label for="modal-5" class="close-btn">&times;</label>
+            <h2 class="modal-title">Detail: Foto Studio After Graduation</h2>
+            <p class="modal-text">Momen perayaan kelulusan resmi menggunakan pakaian formal. Foto ini menjadi simbol transisi penting dari dunia sekolah menuju tanggung jawab mandiri sebagai seorang mahasiswa Manajemen yang profesional.</p>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-6" class="modal-toggle">
+    <div class="modal-overlay modal-overlay-6">
+        <div class="modal-content">
+            <label for="modal-6" class="close-btn">&times;</label>
+            <h2 class="modal-title">Detail: Masa PKKMB Perguruan Tinggi</h2>
+            <p class="modal-text">Hari orientasi kampus yang dinamis di Universitas Gunadarma. Mengenal struktur birokrasi kampus, berjejaring dengan ratusan teman baru lintas daerah, serta mengikuti rangkaian sesi motivasi akademik dari para mentor berpengalaman.</p>
+        </div>
+    </div>
+
+</body>
+</html>
